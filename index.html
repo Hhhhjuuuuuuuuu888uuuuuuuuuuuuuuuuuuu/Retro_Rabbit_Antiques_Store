@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Rabbit - Antique Treasures</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --secondary: #F5DEB3;
+            --accent: #CD853F;
+            --dark: #4E3524;
+            --light: #FAF0E6;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--light);
+            color: #333;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+        }
+        
+        .navbar {
+            background-color: var(--primary);
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1758&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .price {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark);
+            border-color: var(--dark);
+        }
+        
+        .about-section {
+            background-color: var(--secondary);
+            padding: 60px 0;
+        }
+        
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Retro styling elements */
+        .vintage-border {
+            border: 5px double var(--accent);
+            padding: 15px;
+        }
+        
+        .rabbit-icon {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
+        .category-filter {
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            margin: 5px;
+            background-color: var(--secondary);
+            border: 1px solid var(--accent);
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-rabbit rabbit-icon"></i>Retro Rabbit
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4">Discover Timeless Treasures</h1>
+            <p class="lead">South Africa's premier marketplace for quality antiques and collectibles</p>
+            <a href="#products" class="btn btn-primary btn-lg mt-3">Browse Collection</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title mx-auto">Featured Antiques</h2>
+            
+            <!-- Category Filters -->
+            <div class="category-filter text-center">
+                <button class="btn category-btn active" data-filter="all">All Items</button>
+                <button class="btn category-btn" data-filter="furniture">Furniture</button>
+                <button class="btn category-btn" data-filter="decor">Home Decor</button>
+                <button class="btn category-btn" data-filter="jewelry">Jewelry</button>
+                <button class="btn category-btn" data-filter="art">Art</button>
+            </div>
+            
+            <!-- Product Grid -->
+            <div class="row" id="product-grid">
+                <!-- Product 1 -->
+                <div class="col-md-6 col-lg-3 mb-4 product-item" data-category="furniture">
+                    <div class="product-card">
+                        <img src="data:image/webp;base64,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" 
+                             alt="Vintage Wooden Chair" class="product-img">
+                        <div class="p-3">
+                            <h5>Vintage Wingback Chair</h5>
+                            <p class="price">R 2,499</p>
+                            <p>Elegant 1920s wingback chair restored to its original beauty.</p>
+                            <button class="btn btn-sm btn-primary">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-md-6 col-lg-3 mb-4 product-item" data-category="decor">
+                    <div class="product-card">
+                        <img src="data:image/webp;base64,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" 
+                             alt="Antique Brass Clock" class="product-img">
+                        <div class="p-3">
+                            <h5>Antique Brass Clock</h5>
+                            <p class="price">R 1,850</p>
+                            <p>French mantel clock from the early 1900s, still in working condition.</p>
+                            <button class="btn btn-sm btn-primary">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-md-6 col-lg-3 mb-4 product-item" data-category="jewelry">
+                    <div class="product-card">
+                        <img src="https://thafd.bing.com/th/id/OIP.Qr3T2ArkO2EMpRP2AghH-AHaHo?w=180&h=185&c=7&r=0&o=7&pid=1.7&rm=3" 
+                             alt="Vintage Pearl Necklace" class="product-img">
+                        <div class="p-3">
+                            <h5>Vintage Pearl Necklace</h5>
+                            <p class="price">R 3,200</p>
+                            <p>Elegant 1940s cultured pearl necklace with diamond clasp.</p>
+                            <button class="btn btn-sm btn-primary">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="col-md-6 col-lg-3 mb-4 product-item" data-category="art">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1135&q=80" 
+                             alt="Oil Painting Landscape" class="product-img">
+                        <div class="p-3">
+                            <h5>Oil Painting Landscape</h5>
+                            <p class="price">R 4,500</p>
+                            <p>Early 20th century European landscape painting in original frame.</p>
+                            <button class="btn btn-sm btn-primary">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="col-md-6 col-lg-3 mb-4 product-item" data-category="furniture">
+                    <div class="product-card">
+                        <img src="data:image/webp;base64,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" 
+                             alt="Mahogany Writing Desk" class="product-img">
+                        <div class="p-3">
+                            <h5>Mahogany Writing Desk</h5>
+                            <p class="price">R 5,999</p>
+                            <p>Victorian era writing desk with multiple drawers and leather inlay.</p>
+                            <button class="btn btn-sm btn-primary">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="col-md-6 col-lg-3 mb-4 product-item" data-category="decor">
+                    <div class="product-card">
+                        <img src="data:image/webp;base64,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" 
+                             alt="Vintage Ceramic Vase" class="product-img">
+                        <div class="p-3">
+                            <h5>Art Deco Ceramic Vase</h5>
+                            <p class="price">R 1,350</p>
+                            <p>1920s ceramic vase with geometric patterns, excellent condition.</p>
+                            <button class="btn btn-sm btn-primary">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="col-md-6 col-lg-3 mb-4 product-item" data-category="jewelry">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                             alt="Antique Silver Brooch" class="product-img">
+                        <div class="p-3">
+                            <h5>Antique Silver Brooch</h5>
+                            <p class="price">R 899</p>
+                            <p>Edwardian era silver brooch with floral motif and small pearls.</p>
+                            <button class="btn btn-sm btn-primary">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="col-md-6 col-lg-3 mb-4 product-item" data-category="art">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" 
+                             alt="Vintage Portrait Painting" class="product-img">
+                        <div class="p-3">
+                            <h5>Portrait Painting</h5>
+                            <p class="price">R 3,750</p>
+                            <p>19th century portrait of a lady, oil on canvas, beautifully framed.</p>
+                            <button class="btn btn-sm btn-primary">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="section-title">Our Story</h2>
+                    <p>Retro Rabbit was established in 1995 with a passion for preserving history through beautiful antiques. For over 25 years, we've been helping South Africans discover unique pieces that tell a story.</p>
+                    <p>Our team of experts carefully sources and authenticates each item in our collection, ensuring that you receive only genuine antiques of the highest quality.</p>
+                    <p>We believe that every antique has a story to tell, and we're passionate about helping these treasures find new homes where they'll be appreciated for years to come.</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.Uwlv3e3q3qTkpBjm1VyGVAHaJ4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" 
+                         alt="Our antique store" class="img-fluid rounded vintage-border">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h4>Retro Rabbit</h4>
+                    <p>Bringing history to your home since 1995</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> 123 Vintage Street, Cape Town</p>
+                    <p><i class="fas fa-phone me-2"></i> +27 21 456 7890</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@retrorabbit.co.za</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Store Hours</h4>
+                    <p>Monday - Friday: 9am - 5pm</p>
+                    <p>Saturday: 10am - 4pm</p>
+                    <p>Sunday: Closed</p>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4" style="border-color: rgba(255,255,255,0.1)">
+            <div class="text-center">
+                <p>&copy; 2025 Retro Rabbit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Category filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.category-btn');
+            const productItems = document.querySelectorAll('.product-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    const filterValue = button.getAttribute('data-filter');
+                    
+                    productItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Ensure all images load properly
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.onerror = function() {
+                    this.src = 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1758&q=80';
+                };
+            });
+        });
+    </script>
+</body>
+</html>
